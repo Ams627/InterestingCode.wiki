@@ -1,0 +1,3 @@
+= Interesting code
+
+This is the home of *interesting code*. A place where I gather little snippets of code that might be useful to other people.
