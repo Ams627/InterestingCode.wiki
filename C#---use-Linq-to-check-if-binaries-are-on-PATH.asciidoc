@@ -9,3 +9,25 @@ private static void PrintPath()
     pathVariable.Split(';').ToList().ForEach(Console.WriteLine);
 }
 ----
+
+It's important to do the null check of course, since trying to call `Split` on null will
+throw an exception. `Split` on the empty string will yield an empty array.
+
+Now let's code the following: 
+
+Given a list of binaries, check that they are all somewhere on the PATH. (The list of binaries can include any 
+file types but would typically include `.exe` s or `.dll` s.)
+
+----
+private static void CheckAllBinsInPath(params string[] bins)
+{
+    // get variable or the empty string if the variable does not exist:
+    var pathVariable = Environment.GetEnvironmentVariable("path") ?? "";
+    var paths = pathVariable.Split(';');
+
+    // check all the given binaries exist in any of the paths specified by the PATH variable:
+
+    var ok = bins.All(bin => paths.Any(path => File.Exists(Path.Combine(path, bin))));
+}
+----
+
